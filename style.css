@@ -1,0 +1,108 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+    font-weight: normal;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #232526, #414345);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.calculator-grid {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: minmax(120px, auto) repeat(5, 100px);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.calculator-grid > button {
+    cursor: pointer;
+    font-size: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.calculator-grid > button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.calculator-grid > button:active {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+button[data-operator], button[data-all-clear], button[data-delete] {
+    background-color: rgba(255, 165, 0, 0.8);
+}
+
+button[data-operator]:hover, button[data-all-clear]:hover, button[data-delete]:hover {
+    background-color: rgba(255, 165, 0, 1);
+}
+
+button[data-equals] {
+    background-color: rgba(0, 128, 0, 0.8);
+}
+
+button[data-equals]:hover {
+    background-color: rgba(0, 128, 0, 1);
+}
+
+.output {
+    grid-column: 1 / -1;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 10px 20px;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1.5rem;
+}
+
+.current-operand {
+    color: white;
+    font-size: 2.5rem;
+}
+
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .calculator-grid {
+        grid-template-columns: repeat(4, 80px);
+        grid-template-rows: minmax(100px, auto) repeat(5, 80px);
+    }
+
+    .calculator-grid > button {
+        font-size: 1.5rem;
+    }
+}
